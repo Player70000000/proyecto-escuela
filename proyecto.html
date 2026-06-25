@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruta 1 — Sembrando Robótica en el Jardín Educativo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+
+    /* ── Hero proyecto ── */
+    .hero-proyecto {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 110px 2rem 60px;
+      background: linear-gradient(135deg, #1b2d25 0%, #2d6a4f 60%, #1a3d2b 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-proyecto::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(82,183,136,.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 5% 90%,  rgba(72,202,228,.15) 0%, transparent 45%);
+      pointer-events: none;
+    }
+
+    /* Círculos decorativos flotantes */
+    .hero-deco {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .08;
+      pointer-events: none;
+    }
+    .hero-deco-1 { width:320px;height:320px; background:var(--verde-menta); top:-80px; right:-60px; }
+    .hero-deco-2 { width:180px;height:180px; background:var(--cielo); bottom:40px; right:15%; }
+
+    .hero-proyecto .hero-content { position:relative; z-index:1; max-width:720px; }
+
+    .ruta-label {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(82,183,136,.2);
+      border: 1px solid rgba(82,183,136,.4);
+      border-radius: 30px; padding: .35rem 1rem;
+      font-family: var(--font-mono); font-size: .72rem;
+      color: var(--verde-menta); margin-bottom: 1.5rem;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+
+    .hero-proyecto h1 {
+      color: #fff;
+      font-size: clamp(2rem, 5.5vw, 3.8rem);
+      margin-bottom: 1rem;
+    }
+    .hero-proyecto h1 em {
+      font-style: italic;
+      color: var(--verde-menta);
+    }
+    .hero-proyecto .hero-desc {
+      color: rgba(255,255,255,.75);
+      font-size: 1.05rem;
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Intro del proyecto ── */
+    .intro-proyecto {
+      background: var(--blanco);
+      padding: 80px 2rem;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .intro-texto p {
+      color: var(--texto-suave);
+      font-size: 1rem;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Sección videos ── */
+    .videos-section {
+      background: var(--gris-suave);
+      padding: 80px 2rem;
+    }
+    .videos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .video-card {
+      background: #fff;
+      border-radius: var(--radio-lg);
+      overflow: hidden;
+      box-shadow: 0 4px 24px var(--sombra);
+      transition: transform var(--transicion), box-shadow var(--transicion);
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(45,106,79,.2);
+    }
+    .video-header {
+      background: linear-gradient(135deg, var(--verde), #1f4f38);
+      padding: 1.2rem 1.4rem;
+      color: #fff;
+    }
+    .video-num {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--verde-menta);
+      margin-bottom: .3rem;
+    }
+    .video-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .video-wrap {
+      aspect-ratio: 16/9;
+      background: #000;
+      position: relative;
+    }
+    .video-wrap video {
+      width: 100%; height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .video-footer {
+      padding: .9rem 1.2rem;
+      font-size: .82rem;
+      color: var(--texto-suave);
+      display: flex; align-items: center; gap: .4rem;
+    }
+
+    /* ── Importancia / cierre ── */
+    .importancia {
+      background: var(--blanco);
+      padding: 80px 2rem;
+    }
+    .importancia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .imp-card {
+      background: var(--gris-suave);
+      border-radius: var(--radio);
+      padding: 1.8rem;
+      border-left: 4px solid var(--verde-claro);
+      transition: transform var(--transicion);
+    }
+    .imp-card:hover { transform: translateY(-3px); }
+    .imp-card .imp-icon { font-size: 2rem; margin-bottom: .8rem; }
+    .imp-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--verde);
+      margin-bottom: .5rem;
+    }
+    .imp-card p {
+      font-size: .88rem;
+      color: var(--texto-suave);
+      line-height: 1.7;
+    }
+
+    /* ── CTA volver ── */
+    .cta-volver {
+      background: linear-gradient(135deg, #f0faf4, #e6f7ff);
+      padding: 70px 2rem;
+      text-align: center;
+    }
+    .cta-volver h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      color: var(--texto);
+      margin-bottom: .6rem;
+    }
+    .cta-volver p {
+      color: var(--texto-suave);
+      margin-bottom: 1.8rem;
+    }
+
+    /* ── Navbar scrolled ── */
+    .navbar.scrolled { box-shadow: 0 4px 24px var(--sombra); }
+
+    @media (max-width: 768px) {
+      .intro-grid   { grid-template-columns: 1fr; }
+      .videos-grid  { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon">🏫</div>
+      <span>E.E. Dr. Antonino M. Pineda</span>
+    </div>
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="index.html">Institución</a></li>
+      <li><a class="nav-link active" href="proyecto.html">Proyecto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-proyecto">
+    <div class="hero-deco hero-deco-1"></div>
+    <div class="hero-deco hero-deco-2"></div>
+    <div class="hero-content">
+      <div class="ruta-label">🌱 Ruta 1 · Proyecto Educativo</div>
+      <h1>Sembrando<br><em>Robótica</em><br>en el Jardín Educativo</h1>
+      <p class="hero-desc">
+        Una iniciativa que fusiona tecnología y naturaleza para despertar
+        el pensamiento lógico, la creatividad y el amor por el aprendizaje
+        desde los primeros años escolares.
+      </p>
+      <a href="#videos" class="btn btn-accent">Ver presentaciones ↓</a>
+    </div>
+  </section>
+
+  <!-- INTRODUCCIÓN -->
+  <section class="intro-proyecto">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="fade-in">
+          <span class="section-eyebrow">Sobre el proyecto</span>
+          <h2 class="section-title">¿De qué trata<br>esta iniciativa?</h2>
+          <div class="divider"></div>
+          <div class="intro-texto">
+            <p>
+              <strong>Ruta 1 — Sembrando Robótica en el Jardín Educativo</strong> es un proyecto
+              pedagógico desarrollado por estudiantes de la Escuela Estadal Dr. Antonino María Pineda,
+              ubicada en la Aldea Betania, Estado Táchira.
+            </p>
+            <p>
+              El proyecto nace de la necesidad de integrar herramientas tecnológicas al entorno
+              rural, demostrando que la robótica y el pensamiento computacional pueden sembrarse
+              desde los primeros grados, igual que una semilla en un jardín.
+            </p>
+            <p>
+              A través de explicaciones propias, nuestros estudiantes presentan sus aprendizajes,
+              sus reflexiones y la importancia de esta temática para su comunidad y su futuro.
+            </p>
+          </div>
+        </div>
+        <div class="fade-in">
+          <div style="background: linear-gradient(135deg,var(--verde),#1f4f38); border-radius: var(--radio-lg); padding: 2.5rem; color:#fff; text-align:center;">
+            <div style="font-size:3.5rem; margin-bottom:1rem;">🤖🌿</div>
+            <h3 style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:.8rem;color:var(--verde-menta);">Tecnología + Naturaleza</h3>
+            <p style="color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.75;">
+              Uniendo el mundo digital con el entorno natural de nuestra comunidad,
+              formamos estudiantes creativos, críticos y preparados para el futuro.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="videos-section" id="videos">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-eyebrow">Presentaciones estudiantiles</span>
+        <h2 class="section-title">Nuestros estudiantes<br>presentan el proyecto</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">
+          Dos de nuestros estudiantes explican con sus propias palabras los temas
+          centrales de este proyecto educativo.
+        </p>
+      </div>
+
+      <div class="videos-grid">
+
+        <!-- VIDEO 1 -->
+        <div class="video-card fade-in">
+          <div class="video-header">
+            <div class="video-num">Video 01</div>
+            <h3>El Gusano Arcoíris</h3>
+          </div>
+          <div class="video-wrap">
+            <!-- Reemplaza "video1.mp4" con el nombre real de tu archivo -->
+            <video controls playsinline preload="metadata">
+              <source src="videos/video1.mp4" type="video/mp4" />
+              Tu navegador no soporta la reproducción de video.
+            </video>
+          </div>
+          <div class="video-footer">
+            🎤 Presentado por una estudiante de la institución
+          </div>
+        </div>
+
+        <!-- VIDEO 2 -->
+        <div class="video-card fade-in">
+          <div class="video-header">
+            <div class="video-num">Video 02</div>
+            <h3>Sembrando Robótica en el Jardín Educativo</h3>
+          </div>
+          <div class="video-wrap">
+            <!-- Reemplaza "video2.mp4" con el nombre real de tu archivo -->
+            <video controls playsinline preload="metadata">
+              <source src="videos/video2.mp4" type="video/mp4" />
+              Tu navegador no soporta la reproducción de video.
+            </video>
+          </div>
+          <div class="video-footer">
+            🎤 Presentado por un estudiante de la institución
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Nota sobre los robots -->
+      <div class="fade-in" style="margin-top:2rem; background:#fff; border-left: 4px solid var(--verde-claro); border-radius: 0 var(--radio) var(--radio) 0; padding: 1.2rem 1.5rem; box-shadow: 0 2px 12px var(--sombra);">
+        <p style="font-size:.95rem; color:var(--texto-suave); line-height:1.8;">
+          🤖 <strong style="color:var(--verde);">Nota:</strong> Los robots fueron elaborados por el profesor
+          <strong style="color:var(--verde);">Richard Alberto Villamizar</strong> junto a cada grado de la institución.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- IMPORTANCIA -->
+  <section class="importancia">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-eyebrow">Reflexión final</span>
+        <h2 class="section-title">¿Por qué es importante<br>este proyecto?</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="importancia-grid">
+        <div class="imp-card fade-in">
+          <div class="imp-icon">🧠</div>
+          <h4>Pensamiento lógico</h4>
+          <p>La robótica desarrolla habilidades de resolución de problemas y razonamiento estructurado desde edades tempranas.</p>
+        </div>
+        <div class="imp-card fade-in">
+          <div class="imp-icon">🌱</div>
+          <h4>Aprendizaje significativo</h4>
+          <p>Al conectar la tecnología con el entorno natural de Betania, los estudiantes aprenden desde lo que conocen y aman.</p>
+        </div>
+        <div class="imp-card fade-in">
+          <div class="imp-icon">🤝</div>
+          <h4>Trabajo en equipo</h4>
+          <p>Los proyectos de robótica fomentan la colaboración, la comunicación y el respeto entre compañeros.</p>
+        </div>
+        <div class="imp-card fade-in">
+          <div class="imp-icon">🚀</div>
+          <h4>Preparación para el futuro</h4>
+          <p>Formar estudiantes en tecnología desde la ruralidad es sembrar oportunidades para el desarrollo de sus comunidades.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA VOLVER -->
+  <section class="cta-volver">
+    <h2>🏫 Conoce nuestra Institución</h2>
+    <p>Descubre la historia, los datos y el equipo docente de la Escuela Dr. Antonino María Pineda.</p>
+    <a href="index.html" class="btn btn-primary">← Ver la Institución</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>
+      <strong>E.E. Dr. Antonino María Pineda</strong> · Aldea Betania, Municipio Rafael Urdaneta, Táchira, Venezuela
+    </p>
+    <p style="margin-top:.5rem;">
+      Proyecto: Ruta 1 — Sembrando Robótica en el Jardín Educativo · Año escolar 2025–2026
+    </p>
+    <p style="margin-top:.5rem;opacity:.5;font-size:.75rem;">© <span id="year"></span> Todos los derechos reservados</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
